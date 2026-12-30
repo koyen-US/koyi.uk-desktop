@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>Koyi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0d1117;color:#e6edf3;overflow:hidden}
+#bar{width:76px;height:100vh;display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:4px;border-right:1px solid #21262d}
+.logo{font-size:20px;font-weight:700;color:#58a6ff;margin:2px 0 12px}
+button{width:64px;padding:9px 0 7px;border:0;border-radius:12px;background:transparent;color:#8b949e;cursor:pointer;font-size:11px;line-height:1.5}
+button .i{display:block;font-size:20px}
+button:hover{background:#161b22;color:#e6edf3}
+button.on{background:#1f6feb;color:#fff}
+.sp{flex:1}
+.small{width:64px;padding:6px 0;font-size:15px}
+</style></head><body>
+<div id="bar">
+  <div class="logo">K</div>
+  <div id="sites"></div>
+  <div class="sp"></div>
+  <button class="small" title="后退" onclick="koyi.nav('back')">←</button>
+  <button class="small" title="前进" onclick="koyi.nav('forward')">→</button>
+  <button class="small" title="刷新" onclick="koyi.nav('reload')">↻</button>
+  <button class="small" title="在浏览器打开" onclick="koyi.nav('external')">↗</button>
+</div>
+<script>
+var SITES=[
+ ['weather','☀','天气'],['port','⚓','口岸'],['ps','🖨','驱动'],['otp','⚿','验证码'],['edge','💬','聊天']
+];
+var box=document.getElementById('sites');
+SITES.forEach(function(s,i){
+  var b=document.createElement('button');
+  b.innerHTML='<span class="i">'+s[1]+'</span>'+s[2];
+  if(i===0)b.className='on';
+  b.onclick=function(){
+    var all=box.querySelectorAll('button');
+    for(var j=0;j<all.length;j++)all[j].className='';
+    b.className='on';
+    koyi.show(s[0]);
+  };
+  box.appendChild(b);
+});
+</script>
+</body></html>

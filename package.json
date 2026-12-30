@@ -1,0 +1,70 @@
+{
+  "build": {
+    "appId": "uk.koyi.desktop",
+    "files": [
+      "src/**",
+      "package.json",
+      "build/icon.png"
+    ],
+    "linux": {
+      "artifactName": "Koyi-linux.AppImage",
+      "category": "Network",
+      "target": "AppImage",
+      "icon": "build/icon.png"
+    },
+    "mac": {
+      "artifactName": "Koyi-mac-${arch}.dmg",
+      "category": "public.app-category.utilities",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Koyi 需要使用摄像头进行 edge.koyi.uk 视频通话",
+        "NSLocationUsageDescription": "Koyi 需要定位显示当地天气",
+        "NSMicrophoneUsageDescription": "Koyi 需要使用麦克风进行 edge.koyi.uk 语音通话"
+      },
+      "gatekeeperAssess": false,
+      "hardenedRuntime": false,
+      "identity": "-",
+      "minimumSystemVersion": "10.13",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "dmg"
+        }
+      ]
+    },
+    "productName": "Koyi",
+    "win": {
+      "artifactName": "Koyi-${arch}.exe",
+      "target": [
+        {
+          "arch": [
+            "x64",
+            "ia32"
+          ],
+          "target": "portable"
+        }
+      ]
+    },
+    "compression": "store"
+  },
+  "description": "koyi.uk 桌面版：天气/口岸/驱动/验证码/聊天，一个 App 侧边栏切换",
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "main": "src/main.js",
+  "name": "koyi-desktop",
+  "scripts": {
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux AppImage --x64",
+    "dist:mac": "electron-builder --mac dmg --x64",
+    "dist:win": "electron-builder --win portable --x64 --ia32",
+    "start": "electron .",
+    "predist": "node scripts/make-icon.js",
+    "predist:win": "node scripts/make-icon.js",
+    "predist:mac": "node scripts/make-icon.js",
+    "predist:linux": "node scripts/make-icon.js"
+  },
+  "version": "0.2.0"
+}
