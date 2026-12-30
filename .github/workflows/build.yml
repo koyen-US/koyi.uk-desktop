@@ -1,0 +1,55 @@
+name: Build Koyi Desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            cmd: npm run dist:win
+          - os: macos-15-intel
+            cmd: npm run dist:mac
+          - os: ubuntu-latest
+            cmd: npm run dist:linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: ${{ matrix.cmd }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: koyi-${{ matrix.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - run: ls -la assets
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Koyi 桌面版（最新版）
+          body: |
+            koyi.uk 桌面版：天气/口岸/驱动/验证码/聊天，侧边栏切换。
+            Windows 7/8/8.1/10/11（Koyi-x64.exe 64位 / Koyi-ia32.exe 32位）、macOS 10.13+ Intel（Koyi-mac-x64.dmg，右键打开）、Linux（Koyi-linux.AppImage，chmod +x）。
+            Built with Muse (Meta AI).
+          files: assets/*
